@@ -33,7 +33,7 @@ $doctors = database()->query(
 ?>
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="60"><title>Daily queue | <?= escape(APP_NAME) ?></title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="<?= escape(APP_URL) ?>/assets/css/app.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="60"><title>Daily queue | <?= escape(APP_NAME) ?></title><link href="<?= escape(APP_URL) ?>/assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="<?= escape(APP_URL) ?>/assets/css/app.css"></head>
 <body><nav class="navbar navbar-dark bg-primary shadow-sm"><div class="container"><a class="navbar-brand fw-semibold" href="<?= escape(APP_URL) ?>/dashboard.php">PassionCore HMS</a></div></nav>
 <main class="container py-4 py-md-5">
     <div class="d-flex flex-column flex-md-row justify-content-between gap-3 mb-4"><div><a class="small text-decoration-none" href="<?= escape(APP_URL) ?>/appointments/?date=<?= urlencode($date) ?>">&larr; Appointments</a><h1 class="h2 fw-bold mt-1 mb-0">Daily queue</h1><p class="text-secondary"><?= escape(date('l, d M Y', strtotime($date))) ?> · refreshes every minute</p></div>

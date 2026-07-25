@@ -29,7 +29,7 @@ $statement->execute(['patient_id' => $patientId]);
 $history = $statement->fetchAll();
 ?>
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Clinical history | <?= escape(APP_NAME) ?></title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="<?= escape(APP_URL) ?>/assets/css/app.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Clinical history | <?= escape(APP_NAME) ?></title><link href="<?= escape(APP_URL) ?>/assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="<?= escape(APP_URL) ?>/assets/css/app.css"></head>
 <body><nav class="navbar navbar-dark bg-primary shadow-sm"><div class="container"><a class="navbar-brand fw-semibold" href="<?= escape(APP_URL) ?>/dashboard.php">PassionCore HMS</a></div></nav>
 <main class="container py-4 py-md-5">
     <a class="small text-decoration-none" href="<?= escape(APP_URL) ?>/patients/view.php?id=<?= (int) $patientId ?>">&larr; Patient record</a><h1 class="h2 fw-bold mt-2 mb-1">Clinical history</h1><p class="text-secondary"><?= escape($patient['patient_number'] . ' · ' . $patient['first_name'] . ' ' . $patient['last_name']) ?></p>
