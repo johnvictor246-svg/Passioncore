@@ -24,6 +24,11 @@ Responsive PHP and MariaDB/MySQL hospital management application for XAMPP.
 - Apache
 - XAMPP
 
+For production, copy `config/app.local.php.example` to
+`config/app.local.php`, update its deployment path, and keep secure cookies
+enabled. See `documentation/DEPLOYMENT.md` for the complete release and
+rollback checklist.
+
 Database setup is maintained in `database/schema.sql`.
 
 ## Database backup and restore

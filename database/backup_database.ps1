@@ -40,11 +40,13 @@ $arguments = @(
     "--result-file=$temporaryFile",
     $Database
 )
-if ($Password -ne '') {
-    $arguments = @("--password=$Password") + $arguments
-}
+$previousMySqlPassword = [Environment]::GetEnvironmentVariable('MYSQL_PWD', 'Process')
 
 try {
+    if ($Password -ne '') {
+        [Environment]::SetEnvironmentVariable('MYSQL_PWD', $Password, 'Process')
+    }
+
     & $dumpExecutable @arguments
     if ($LASTEXITCODE -ne 0) {
         throw "mysqldump failed with exit code $LASTEXITCODE."
@@ -63,6 +65,7 @@ try {
     Write-Output "Size: $size bytes"
     Write-Output "SHA256: $hash"
 } finally {
+    [Environment]::SetEnvironmentVariable('MYSQL_PWD', $previousMySqlPassword, 'Process')
     if (Test-Path -LiteralPath $temporaryFile) {
         Remove-Item -LiteralPath $temporaryFile -Force
     }
