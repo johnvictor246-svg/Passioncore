@@ -1,0 +1,57 @@
+name: PassionCoreHMS CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_DATABASE: passioncore_hms
+          MARIADB_USER: passioncore_app
+          MARIADB_PASSWORD: ci-only-password
+          MARIADB_ROOT_PASSWORD: ci-root-password
+        ports: [3306:3306]
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, pdo_mysql
+          coverage: none
+      - name: Validate PHP syntax
+        run: find . -type f -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
+      - name: Check repository hygiene
+        run: |
+          test ! -f config/database.local.php
+          ! find . -type f \( -name '*.log' -o -name '*.sql.gz' -o -name '*.bak' \) -not -path './.git/*' | grep .
+          ! grep -R -F 'cdn.jsdelivr.net/npm/bootstrap' --include='*.php' .
+          ! grep -R -F 'PassionCoreHMS_Local#2026' --include='*.php' --exclude='database.local.php' --exclude-dir='.git' .
+      - name: Create CI database configuration
+        run: |
+          cat > config/database.local.php <<'PHP'
+          <?php
+          declare(strict_types=1);
+          return [
+              'host' => '127.0.0.1',
+              'port' => 3306,
+              'database' => 'passioncore_hms',
+              'username' => 'passioncore_app',
+              'password' => 'ci-only-password',
+          ];
+          PHP
+      - name: Import database schema
+        env:
+          MYSQL_PWD: ci-only-password
+        run: mysql --host=127.0.0.1 --user=passioncore_app passioncore_hms < database/schema.sql
+      - name: Run database regression checks
+        run: php tests/database_regression.php
