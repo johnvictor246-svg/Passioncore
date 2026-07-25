@@ -1,0 +1,55 @@
+# PassionCore Hospital Management System
+
+Responsive PHP and MariaDB/MySQL hospital management application for XAMPP.
+
+## Local URL
+
+`http://localhost/PassionCoreHMS/`
+
+## Core modules
+
+- Authentication, roles, user management, and audit logging
+- Patients and electronic medical records
+- Doctors, departments, schedules, appointments, and queues
+- Consultations, vital signs, diagnoses, and follow-up
+- Prescriptions, medicine batches, dispensing, and stock alerts
+- Laboratory test catalog, orders, samples, and results
+- Wards, rooms, beds, admissions, transfers, and discharge
+- Service pricing, invoices, payments, receipts, and CSV reports
+
+## Environment
+
+- PHP 8.2+
+- MariaDB/MySQL
+- Apache
+- XAMPP
+
+Database setup is maintained in `database/schema.sql`.
+
+## Database backup and restore
+
+Backups are stored outside the web application by default:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File D:\Projects\PassionCoreHMS\database\backup_database.ps1
+```
+
+Restore a backup to a separate test database:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File D:\Projects\PassionCoreHMS\database\restore_database.ps1 `
+  -BackupFile "D:\Projects\PassionCoreHMS_Backups\passioncore_hms-YYYYMMDD-HHMMSS.sql" `
+  -Database passioncore_hms_restore_test
+```
+
+Restoring over the live database is destructive and therefore requires an
+explicit confirmation switch:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File D:\Projects\PassionCoreHMS\database\restore_database.ps1 `
+  -BackupFile "D:\Projects\PassionCoreHMS_Backups\passioncore_hms-YYYYMMDD-HHMMSS.sql" `
+  -Database passioncore_hms `
+  -ConfirmLiveRestore
+```
+
+Stop Apache before restoring the live database. Keep MySQL running.
