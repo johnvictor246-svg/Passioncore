@@ -36,21 +36,26 @@ $connectionArguments = @(
     "--user=$User",
     '--default-character-set=utf8mb4'
 )
-if ($Password -ne '') {
-    $connectionArguments = @("--password=$Password") + $connectionArguments
-}
+$previousMySqlPassword = [Environment]::GetEnvironmentVariable('MYSQL_PWD', 'Process')
+try {
+    if ($Password -ne '') {
+        [Environment]::SetEnvironmentVariable('MYSQL_PWD', $Password, 'Process')
+    }
 
-& $mysqlExecutable @connectionArguments -e "CREATE DATABASE IF NOT EXISTS ``$Database`` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
-if ($LASTEXITCODE -ne 0) {
-    throw "Database preparation failed with exit code $LASTEXITCODE."
-}
+    & $mysqlExecutable @connectionArguments -e "CREATE DATABASE IF NOT EXISTS ``$Database`` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+    if ($LASTEXITCODE -ne 0) {
+        throw "Database preparation failed with exit code $LASTEXITCODE."
+    }
 
-$sourcePath = $resolvedBackupFile.Replace('\', '/')
-& $mysqlExecutable @connectionArguments $Database "--execute=source $sourcePath"
-if ($LASTEXITCODE -ne 0) {
-    throw "Restore failed with exit code $LASTEXITCODE."
-}
+    $sourcePath = $resolvedBackupFile.Replace('\', '/')
+    & $mysqlExecutable @connectionArguments $Database "--execute=source $sourcePath"
+    if ($LASTEXITCODE -ne 0) {
+        throw "Restore failed with exit code $LASTEXITCODE."
+    }
 
-Write-Output "Restore completed successfully."
-Write-Output "Backup: $resolvedBackupFile"
-Write-Output "Database: $Database"
+    Write-Output "Restore completed successfully."
+    Write-Output "Backup: $resolvedBackupFile"
+    Write-Output "Database: $Database"
+} finally {
+    [Environment]::SetEnvironmentVariable('MYSQL_PWD', $previousMySqlPassword, 'Process')
+}

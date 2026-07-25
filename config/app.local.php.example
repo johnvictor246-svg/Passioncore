@@ -1,0 +1,10 @@
+<?php
+declare(strict_types=1);
+
+return [
+    'name' => 'PassionCore Hospital Management System',
+    'url_path' => '/PassionCoreHMS',
+    'timezone' => 'Asia/Kolkata',
+    'environment' => 'production',
+    'force_secure_cookies' => true,
+];

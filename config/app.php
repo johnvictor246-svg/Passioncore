@@ -1,12 +1,40 @@
 <?php
 declare(strict_types=1);
 
-const APP_NAME = 'PassionCore Hospital Management System';
-const APP_URL = '/PassionCoreHMS';
+$appConfig = [
+    'name' => 'PassionCore Hospital Management System',
+    'url_path' => '/PassionCoreHMS',
+    'timezone' => 'Asia/Kolkata',
+    'environment' => 'local',
+    'force_secure_cookies' => false,
+];
 
-date_default_timezone_set('Asia/Kolkata');
+$localAppConfigFile = __DIR__ . '/app.local.php';
+if (is_file($localAppConfigFile)) {
+    $localAppConfig = require $localAppConfigFile;
+    if (!is_array($localAppConfig)) {
+        throw new RuntimeException('Application configuration is invalid.');
+    }
+    $appConfig = array_replace($appConfig, $localAppConfig);
+}
+
+$appUrlPath = rtrim((string) $appConfig['url_path'], '/');
+if ($appUrlPath !== '' && !str_starts_with($appUrlPath, '/')) {
+    throw new RuntimeException('Application URL path must be empty or begin with a slash.');
+}
+if (!in_array($appConfig['environment'], ['local', 'production'], true)) {
+    throw new RuntimeException('Application environment must be local or production.');
+}
+
+define('APP_NAME', (string) $appConfig['name']);
+define('APP_URL', $appUrlPath);
+define('APP_ENV', (string) $appConfig['environment']);
+
+date_default_timezone_set((string) $appConfig['timezone']);
 
 header_remove('X-Powered-By');
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
 
 function report_exception(Throwable $exception, string $context = 'application'): string
 {
@@ -51,10 +79,13 @@ set_exception_handler(static function (Throwable $exception): void {
 });
 
 if (session_status() !== PHP_SESSION_ACTIVE) {
+    $secureCookies = (bool) $appConfig['force_secure_cookies']
+        || (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
+
     session_set_cookie_params([
         'lifetime' => 0,
         'path' => '/',
-        'secure' => isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+        'secure' => $secureCookies,
         'httponly' => true,
         'samesite' => 'Lax',
     ]);
