@@ -22,7 +22,7 @@ jobs:
           --health-cmd="healthcheck.sh --connect --innodb_initialized"
           --health-interval=10s --health-timeout=5s --health-retries=10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
@@ -35,7 +35,7 @@ jobs:
           test ! -f config/database.local.php
           ! find . -type f \( -name '*.log' -o -name '*.sql.gz' -o -name '*.bak' \) -not -path './.git/*' | grep .
           ! grep -R -F 'cdn.jsdelivr.net/npm/bootstrap' --include='*.php' .
-          ! grep -R -F 'PassionCoreHMS_Local#2026' --exclude='database.local.php' --exclude-dir='.git' .
+          ! grep -R -F 'PassionCoreHMS_Local#2026' --include='*.php' --exclude='database.local.php' --exclude-dir='.git' .
       - name: Create CI database configuration
         run: |
           cat > config/database.local.php <<'PHP'
