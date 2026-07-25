@@ -53,3 +53,17 @@ powershell -ExecutionPolicy Bypass -File D:\Projects\PassionCoreHMS\database\res
 ```
 
 Stop Apache before restoring the live database. Keep MySQL running.
+
+## Automated regression checks
+
+Keep Apache and MySQL running, then execute:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File D:\Projects\PassionCoreHMS\tests\run.ps1
+```
+
+The suite validates PHP syntax, HTTP availability, local Bootstrap loading,
+blocked sensitive paths, and database integrity across appointments,
+consultations, prescriptions, laboratory orders, admissions, beds, invoices,
+and payments. Database checks are read-only and leave operational data
+unchanged.
