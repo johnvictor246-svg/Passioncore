@@ -72,3 +72,10 @@ blocked sensitive paths, and database integrity across appointments,
 consultations, prescriptions, laboratory orders, admissions, beds, invoices,
 and payments. Database checks are read-only and leave operational data
 unchanged.
+
+## Demonstration environment
+
+Use the isolated, fictional dataset described in
+`documentation/DEMO.md`. The reset command creates a database whose name ends
+in `_demo` and generates a fresh temporary password for all role-based demo
+accounts.

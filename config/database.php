@@ -27,6 +27,14 @@ function database(): PDO
         }
     }
 
+    $cliDatabaseOverride = getenv('PASSIONCORE_CLI_DATABASE');
+    if (PHP_SAPI === 'cli' && is_string($cliDatabaseOverride) && $cliDatabaseOverride !== '') {
+        if (!preg_match('/^[A-Za-z0-9_]+_demo$/', $cliDatabaseOverride)) {
+            throw new RuntimeException('CLI database override must use a database name ending in _demo.');
+        }
+        $config['database'] = $cliDatabaseOverride;
+    }
+
     $connection = new PDO(
         sprintf(
             'mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4',
