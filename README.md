@@ -79,3 +79,11 @@ Use the isolated, fictional dataset described in
 `documentation/DEMO.md`. The reset command creates a database whose name ends
 in `_demo` and generates a fresh temporary password for all role-based demo
 accounts.
+
+## Client presentation package
+
+- `documentation/CLIENT_PRESENTATION.md` - product overview, screenshots,
+  20-minute demo script, boundaries, and presentation checklists
+- `documentation/PRICING_TEMPLATE.md` - discovery-based commercial worksheet
+- `documentation/CLIENT_ONBOARDING.md` - scope, security, migration,
+  infrastructure, training, and acceptance checklist
