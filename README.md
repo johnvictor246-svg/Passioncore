@@ -87,3 +87,5 @@ accounts.
 - `documentation/PRICING_TEMPLATE.md` - discovery-based commercial worksheet
 - `documentation/CLIENT_ONBOARDING.md` - scope, security, migration,
   infrastructure, training, and acceptance checklist
+- `documentation/PRE_SALES_QA.md` - final demo go/no-go criteria and automated
+  acceptance command
